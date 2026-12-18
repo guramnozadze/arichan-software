@@ -120,4 +120,4 @@ export function projectMark(yaw: number, pitch: number, size = 100): MarkPaths {
 }
 
 /** The resting pose used wherever the mark is drawn still. */
-export const MARK_REST = { yaw: -0.58, pitch: 0.16 } as const;
+export const MARK_REST = { yaw: -0.45, pitch: 0.16 } as const;

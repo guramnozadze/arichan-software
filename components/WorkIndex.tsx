@@ -101,11 +101,11 @@ export default function WorkIndex({ projects }: { projects: readonly Project[] }
                     <span className="work-name text-[clamp(1.875rem,3.1vw,2.875rem)] leading-none font-semibold tracking-[-0.035em] text-fg lg:text-mute lg:group-data-[active=true]:text-fg">
                       {project.name}
                     </span>
-                    <span className="hidden text-right text-sm text-mute sm:block">
+                    <span className="hidden text-right text-sm whitespace-nowrap text-mute sm:block lg:hidden xl:block">
                       {project.category}
                     </span>
                     <span className="col-start-2 col-end-4 block max-w-md pt-3 text-[0.9375rem] leading-relaxed text-mute">
-                      <span className="sm:hidden">{project.category}. </span>
+                      <span className="sm:hidden lg:inline xl:hidden">{project.category}. </span>
                       {project.summary}
                       {project.metric && (
                         <span className="mt-3 block lg:hidden">

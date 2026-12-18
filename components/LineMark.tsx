@@ -43,8 +43,10 @@ export default function LineMark({ className }: { className?: string }) {
       lean.x += (pointer.x - lean.x) * k;
       lean.y += (pointer.y - lean.y) * k;
 
-      const yaw = MARK_REST.yaw + Math.sin(clock * 0.38) * 0.42 + lean.x * 0.3;
-      const pitch = MARK_REST.pitch + Math.sin(clock * 0.23) * 0.05 + lean.y * 0.12;
+      // Kept within about ±0.3 rad of rest: past that the legs overlap and
+      // the drawing stops reading as an "A".
+      const yaw = MARK_REST.yaw + Math.sin(clock * 0.38) * 0.2 + lean.x * 0.1;
+      const pitch = MARK_REST.pitch + Math.sin(clock * 0.23) * 0.04 + lean.y * 0.06;
       const paths = projectMark(yaw, pitch, VIEW);
       visible.current?.setAttribute("d", paths.visible);
       hidden.current?.setAttribute("d", paths.hidden);
