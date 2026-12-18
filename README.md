@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Arichan Software
 
-## Getting Started
+Portfolio site of Guram Nozadze's independent software studio. One page, dark only: intro, selected work, studio, contact.
 
-First, run the development server:
+## Develop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What |
+| --- | --- |
+| `content/site.ts` | All copy: studio details, projects, capabilities, sectors. Edit this to change text or add a project. |
+| `assets/work/` | Project screenshots. Imported statically, so each build gets content-hashed URLs and blur placeholders. |
+| `components/WorkIndex.tsx` | Project list with the live preview. Cycles through projects until the visitor hovers or focuses one. |
+| `components/LineMark.tsx`, `lib/mark.ts` | The line-drawn "A" mark: a 3D projection with hidden-line removal, drawn as SVG. |
+| `app/og-shared.tsx` | Social preview image for Open Graph and Twitter. |
 
-## Learn More
+## Add a project
 
-To learn more about Next.js, take a look at the following resources:
+1. Add an entry to `PROJECTS` in `content/site.ts`.
+2. Add its capture settings to `SHOTS` in `scripts/capture-work.mjs`.
+3. Run `npm run capture:work <slug>` to make `<slug>.webp` and `<slug>-sm.webp` in `assets/work/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Refresh screenshots
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run capture:work
+```
 
-## Deploy on Vercel
+The script opens each live site in Chrome and saves a 16:10 frame for desktop and a 4:3 crop for phones. Set `CHROME_PATH` to use a different Chromium build.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Checks
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
