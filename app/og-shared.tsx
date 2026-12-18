@@ -1,32 +1,35 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { PROJECTS, SITE } from "@/content/site";
+import { MARK_REST, projectMark } from "@/lib/mark";
 
 export const ogImageSize = { width: 1200, height: 630 };
-export const ogImageAlt =
-  "Arichan Software - independent software studio by Guram Nozadze";
+export const ogImageAlt = `${SITE.studio} - independent software studio of ${SITE.person}`;
 export const ogImageContentType = "image/png";
 
-async function loadAssets() {
-  const fontsDir = join(process.cwd(), "app/og-fonts");
+const BG = "#0b0b0a";
+const FG = "#ecebe6";
+const MUTE = "#8f8c84";
+const LINE = "rgba(236,235,230,0.14)";
 
-  const [anton, plexMono, instrumentSans, monogram] = await Promise.all([
-    readFile(join(fontsDir, "Anton-Regular.ttf")),
-    readFile(join(fontsDir, "IBMPlexMono-Medium.ttf")),
-    readFile(join(fontsDir, "InstrumentSans-Regular.ttf")),
-    readFile(join(fontsDir, "monogram-mark.png"), "base64"),
+async function loadFonts() {
+  const dir = join(process.cwd(), "app/og-assets");
+  const [wide, regular, italic] = await Promise.all([
+    readFile(join(dir, "MonaSans-Wide-SemiBold.woff")),
+    readFile(join(dir, "MonaSans-Regular.woff")),
+    readFile(join(dir, "Newsreader-LightItalic.woff")),
   ]);
-
-  return {
-    anton,
-    plexMono,
-    instrumentSans,
-    monogramSrc: `data:image/png;base64,${monogram}`,
-  };
+  return [
+    { name: "Mona Wide", data: wide, weight: 600 as const, style: "normal" as const },
+    { name: "Mona", data: regular, weight: 400 as const, style: "normal" as const },
+    { name: "Newsreader", data: italic, weight: 300 as const, style: "italic" as const },
+  ];
 }
 
 export async function renderOgImage() {
-  const { anton, plexMono, instrumentSans, monogramSrc } = await loadAssets();
+  const fonts = await loadFonts();
+  const mark = projectMark(MARK_REST.yaw, MARK_REST.pitch, 100);
 
   return new ImageResponse(
     (
@@ -37,69 +40,52 @@ export async function renderOgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 80px",
-          background:
-            "radial-gradient(circle at 84% 92%, rgba(139,48,224,0.4), rgba(10,9,13,0) 55%), #0a090d",
+          padding: "56px 72px",
+          background: BG,
+          color: FG,
+          fontFamily: "Mona",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- satori markup, next/image cannot render inside ImageResponse */}
-          <img src={monogramSrc} alt="" width={52} height={52} />
-          <span
-            style={{
-              fontFamily: "IBM Plex Mono",
-              fontSize: 20,
-              letterSpacing: "0.22em",
-              color: "#be7cff",
-            }}
-          >
-            GURAM NOZADZE · INDEPENDENT SOFTWARE STUDIO
-          </span>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 24 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <svg width="38" height="38" viewBox="0 0 100 100">
+              <path d={mark.visible} fill="none" stroke={FG} strokeWidth={3.2} strokeLinejoin="round" />
+            </svg>
+            <span>{SITE.studio}</span>
+          </div>
+          <span style={{ color: MUTE }}>{SITE.person}</span>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", flexDirection: "column", maxWidth: 780 }}>
+            <span style={{ fontFamily: "Mona Wide", fontSize: 66, lineHeight: 1.02, letterSpacing: "-0.04em" }}>
+              Digital products with the finish of a studio
+            </span>
+            <span style={{ fontFamily: "Newsreader", fontStyle: "italic", fontSize: 66, lineHeight: 1.1, color: MUTE, letterSpacing: "-0.02em" }}>
+              and the rigour of an engineer.
+            </span>
+          </div>
+          <svg width="230" height="230" viewBox="0 0 100 100">
+            <path d={mark.hidden} fill="none" stroke={FG} strokeOpacity={0.35} strokeWidth={0.45} strokeDasharray="1.5 1.5" />
+            <path d={mark.visible} fill="none" stroke={FG} strokeWidth={0.6} strokeLinejoin="round" />
+          </svg>
         </div>
 
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
-            fontFamily: "Anton",
-            textTransform: "uppercase",
-            lineHeight: 0.86,
-            letterSpacing: "-0.02em",
+            justifyContent: "space-between",
+            borderTop: `1px solid ${LINE}`,
+            paddingTop: 22,
+            fontSize: 22,
+            color: MUTE,
           }}
         >
-          <span style={{ fontSize: 136, color: "#f1ead8" }}>Arichan</span>
-          <span style={{ fontSize: 136, color: "#be7cff" }}>Software</span>
+          <span>Selected work</span>
+          <span style={{ color: FG }}>{PROJECTS.map((p) => p.name).join("   /   ")}</span>
         </div>
-
-        <span
-          style={{
-            fontFamily: "Instrument Sans",
-            fontSize: 26,
-            color: "#8e8779",
-            maxWidth: 760,
-          }}
-        >
-          Marketplaces, AI tools and SaaS - designed, built and shipped.
-        </span>
       </div>
     ),
-    {
-      ...ogImageSize,
-      fonts: [
-        { name: "Anton", data: anton, style: "normal", weight: 400 },
-        {
-          name: "IBM Plex Mono",
-          data: plexMono,
-          style: "normal",
-          weight: 500,
-        },
-        {
-          name: "Instrument Sans",
-          data: instrumentSans,
-          style: "normal",
-          weight: 400,
-        },
-      ],
-    },
+    { ...ogImageSize, fonts },
   );
 }

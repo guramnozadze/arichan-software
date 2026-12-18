@@ -1,314 +1,208 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a090d;
-  --color-smoke: #17141d;
-  --color-violet-core: #8b30e0;
-  --color-orchid: #be7cff;
-  --color-lilac: #d4aaff;
-  --color-cream: #f1ead8;
-  --color-stone: #8e8779;
+  --color-bg: #0b0b0a;
+  --color-surface: #131311;
+  --color-raised: #1b1a18;
+  --color-fg: #ecebe6;
+  --color-mute: #8f8c84;
+  --color-faint: #5a5852;
+  --color-line: rgb(236 235 230 / 0.1);
 
-  --font-display: var(--font-anton);
-  --font-sans: var(--font-instrument);
-  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-hard: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* The active project's brand color. Registered so it can be transitioned. */
+@property --accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ecebe6;
 }
 
 /* ---------- base ---------- */
 
 html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-smoke) var(--color-ink);
+  color-scheme: dark;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-cream);
+  background: var(--color-bg);
+  color: var(--color-fg);
   font-family: var(--font-sans);
+  font-feature-settings: "ss01", "ss02";
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--color-violet-core);
-  color: var(--color-cream);
+  background: var(--color-fg);
+  color: var(--color-bg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-orchid);
-  outline-offset: 3px;
+  outline: 1px solid var(--color-fg);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
-/* ---------- lenis ---------- */
+/* ---------- type ---------- */
 
-html.lenis,
-html.lenis body {
-  height: auto;
+/* Mona Sans carries a width axis; headings set wide read as engineered, not
+   loud. Only "wdth" is listed, so font-weight still drives "wght". */
+.wide {
+  font-variation-settings: "wdth" 112;
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+.wider {
+  font-variation-settings: "wdth" 125;
 }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-/* ---------- grain ---------- */
-
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  background-size: 300px 300px;
-}
-
-/* ---------- display type ---------- */
-
-.display {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  line-height: 0.84;
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: normal;
   letter-spacing: -0.01em;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--color-orchid);
-}
+/* ---------- entrance ---------- */
 
-/* ---------- hero ---------- */
-
-.hero-title {
-  color: var(--color-orchid);
-}
-
-.hero-letter {
-  display: inline-block;
-  will-change: transform;
-}
-
-/* Keep the animated hero elements invisible on first paint (server-rendered
-   HTML + the gap before GSAP mounts) so the entrance animation never flashes
-   the final state first. JS reveals them right as it sets the tween's start
-   values. Scoped to no-preference so reduced-motion users, whom the script
-   never touches, see the final state immediately. */
+/* Pure CSS, so content is visible even if JavaScript never runs. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-letter,
-  .hero-eyebrow,
-  .hero-sub,
-  .hero-cue {
-    visibility: hidden;
+  .rise {
+    animation: rise 0.9s var(--ease-out-soft) both;
+    animation-delay: calc(var(--i, 0) * 80ms + 60ms);
   }
 }
 
-.hero-cue-line {
-  display: block;
-  width: 1px;
-  height: 44px;
-  margin: 10px auto 0;
-  background: linear-gradient(to bottom, var(--color-orchid), transparent);
-  animation: cue-drop 1.8s ease-in-out infinite;
-  transform-origin: top;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
-@keyframes cue-drop {
-  0% { transform: scaleY(0); }
-  45% { transform: scaleY(1); }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+/* ---------- work index ---------- */
+
+.work {
+  --accent: #ecebe6;
+  transition: --accent 0.6s var(--ease-out-soft);
 }
 
-/* ---------- manifesto ---------- */
-
-.claim-bg-word {
-  position: absolute;
-  z-index: -1;
-  line-height: 0.8;
-  color: var(--color-cream);
-  opacity: 0.05;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
+.work-name {
+  font-variation-settings: "wdth" 100;
+  transition:
+    font-variation-settings 0.6s var(--ease-out-soft),
+    color 0.4s var(--ease-out-soft);
 }
 
-.eng-cursor {
-  display: inline-block;
-  width: 0.5em;
-  height: 1em;
-  margin-left: 0.05em;
-  background: var(--color-orchid);
-  vertical-align: text-bottom;
-  animation: eng-blink 0.9s steps(1) infinite;
+@media (min-width: 1024px) {
+  .work-item[data-active="true"] .work-name {
+    font-variation-settings: "wdth" 118;
+  }
+
+  /* Only the active entry opens its summary; the preview carries the rest.
+     Keeps all three names in the first screen, even on short laptops. */
+  .work-detail {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.6s var(--ease-out-soft),
+      opacity 0.4s var(--ease-out-soft);
+  }
+
+  .work-item[data-active="true"] .work-detail {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
 }
 
-@keyframes eng-blink {
-  50% { opacity: 0; }
+.work-progress {
+  transform-origin: left;
+  transform: scaleX(0);
 }
 
-/* ---------- marquee ---------- */
-
-.marquee {
-  overflow: hidden;
+.work-item[data-active="true"] .work-progress {
+  transform: scaleX(1);
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 36s linear infinite;
-  will-change: transform;
+.work[data-autoplay="true"] .work-item[data-active="true"] .work-progress {
+  animation: progress var(--cycle, 6s) linear both;
 }
 
-@keyframes marquee-scroll {
+.work[data-paused="true"] .work-progress {
+  animation-play-state: paused !important;
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
   to {
-    transform: translateX(-50%);
+    transform: scaleX(1);
   }
 }
 
-/* ---------- work rows ---------- */
-
-.work-row {
-  position: relative;
-  isolation: isolate;
-  display: block;
+/* Preview frames: the incoming frame wipes up over the outgoing one. */
+.frame {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.04);
 }
 
-.work-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background-size: cover;
-  background-position: center right;
-  background-repeat: no-repeat;
-  opacity: 0.22;
-  -webkit-mask-image: linear-gradient(to right, transparent 12%, black 72%);
-  mask-image: linear-gradient(to right, transparent 12%, black 72%);
-  transition: opacity 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+.frame[data-state="in"] {
+  z-index: 2;
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+  transition:
+    clip-path 0.9s var(--ease-in-out-hard),
+    transform 1.4s var(--ease-out-soft);
 }
 
-.work-row:hover .work-bg,
-.work-row:focus-visible .work-bg {
-  opacity: 0;
+.frame[data-state="out"] {
+  z-index: 1;
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
 }
 
-.work-row::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--row-accent, var(--color-violet-core));
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+.glow {
+  background: radial-gradient(closest-side, var(--accent), transparent);
+  opacity: 0.13;
 }
 
-.work-tag {
-  color: var(--row-tag, var(--color-orchid));
+/* ---------- closing call ---------- */
+
+.start-text {
+  font-variation-settings: "wdth" 100;
+  transition: font-variation-settings 0.8s var(--ease-out-soft);
 }
 
-.work-arrow {
-  color: var(--row-accent, var(--color-orchid));
-}
-
-.work-row:hover .work-tag,
-.work-row:focus-visible .work-tag {
-  color: var(--row-ink, var(--color-ink));
-}
-
-.work-row:hover::before,
-.work-row:focus-visible::before {
-  transform: scaleY(1);
-}
-
-.work-row .work-swap {
-  transition: color 0.35s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.work-row:hover .work-name,
-.work-row:focus-visible .work-name {
-  color: var(--row-ink, var(--color-ink));
-}
-
-.work-row:hover .work-dim,
-.work-row:focus-visible .work-dim {
-  color: var(--row-ink, var(--color-ink));
-}
-
-.work-row .work-arrow {
-  transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1), color 0.35s;
-}
-
-.work-row:hover .work-arrow,
-.work-row:focus-visible .work-arrow {
-  transform: translate(6px, -6px);
-  color: var(--row-ink, var(--color-ink));
-}
-
-/* ---------- buttons ---------- */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 1.05rem 1.9rem;
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
-}
-
-/* Orchid, not violet-core: ink text on #8b30e0 is only ~3.4:1 at this size. */
-.btn-solid {
-  background: var(--color-orchid);
-  color: var(--color-ink);
-  font-weight: 500;
-}
-
-.btn-solid:hover {
-  background: var(--color-lilac);
-  transform: translateY(-2px);
-}
-
-.btn-ghost {
-  border: 1px solid rgb(241 234 216 / 0.25);
-  color: var(--color-cream);
-}
-
-.btn-ghost:hover {
-  border-color: var(--color-orchid);
-  color: var(--color-orchid);
-  transform: translateY(-2px);
+.start:hover .start-text,
+.start:focus-visible .start-text {
+  font-variation-settings: "wdth" 125;
 }
 
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
 
-  /* The curtain's -100vh pull-up only makes sense over a 400vh pinned hero;
-     with the hero collapsed to one screen it would swallow it entirely. */
-  .curtain {
-    margin-top: 0;
+  .work-name,
+  .work-detail,
+  .start-text,
+  .work {
+    transition: none;
   }
 
-  .eng-cursor {
-    animation: none;
-    opacity: 1;
-  }
-
-  .hero-track {
-    height: 100vh !important;
-  }
-
-  .hero-cue-line {
-    animation: none;
+  .frame[data-state="in"] {
+    transition: none;
   }
 }

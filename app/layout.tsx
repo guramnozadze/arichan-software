@@ -1,30 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Familjen_Grotesk, Fragment_Mono } from "next/font/google";
+import { Mona_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const anton = Anton({
-  weight: "400",
+const mona = Mona_Sans({
   subsets: ["latin"],
-  variable: "--font-anton",
+  axes: ["wdth"],
+  variable: "--font-mona",
   display: "swap",
 });
 
-const familjen = Familjen_Grotesk({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
-});
-
-const fragmentMono = Fragment_Mono({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-plex-mono",
+  style: "italic",
+  weight: "300",
+  variable: "--font-newsreader",
   display: "swap",
 });
 
 const siteTitle = "Arichan Software - Guram Nozadze";
 const siteDescription =
-  "Independent software studio by Guram Nozadze. Marketplaces, AI tools and SaaS - designed, built and shipped.";
+  "Independent software studio of Guram Nozadze. Digital products with the finish of a studio and the rigour of an engineer.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -50,7 +45,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a090d",
+  themeColor: "#0b0b0a",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -61,9 +57,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${familjen.variable} ${fragmentMono.variable} h-full antialiased`}
+      className={`${mona.variable} ${newsreader.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
