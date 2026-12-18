@@ -1,3 +1,9 @@
+import type { StaticImageData } from "next/image";
+import aimly from "@/assets/work/aimly.webp";
+import aimlySmall from "@/assets/work/aimly-sm.webp";
+import plusconverter from "@/assets/work/plusconverter.webp";
+import plusconverterSmall from "@/assets/work/plusconverter-sm.webp";
+
 export const SITE = {
   studio: "Arichan Software",
   person: "Guram Nozadze",
@@ -16,7 +22,9 @@ export type Project = {
   domain: string;
   /** Brand color of the product; tints the index while it is active. */
   accent: string;
-  image?: { src: string; width: number; height: number };
+  /** Live product screenshots: 16:10 for the desktop preview, 4:3 crop for phones. */
+  image: StaticImageData;
+  imageSmall: StaticImageData;
   metric?: { value: string; label: string };
 };
 
@@ -29,7 +37,8 @@ export const PROJECTS: readonly Project[] = [
     url: "https://plusconverter.ge",
     domain: "plusconverter.ge",
     accent: "#ff5a1f",
-    image: { src: "/work/plusconverter.webp", width: 1200, height: 600 },
+    image: plusconverter,
+    imageSmall: plusconverterSmall,
     metric: { value: "1M+", label: "PLUS points traded on the platform" },
   },
   {
@@ -40,16 +49,8 @@ export const PROJECTS: readonly Project[] = [
     url: "https://tryaimly.com",
     domain: "tryaimly.com",
     accent: "#a78bfa",
-    image: { src: "/work/aimly.webp", width: 1200, height: 634 },
-  },
-  {
-    slug: "adlift",
-    name: "AdLift",
-    category: "Facebook ads manager",
-    summary: "Campaigns, creatives and results in one clean dashboard.",
-    url: "https://adliftai.vercel.app",
-    domain: "adliftai.vercel.app",
-    accent: "#4c8dff",
+    image: aimly,
+    imageSmall: aimlySmall,
   },
 ];
 

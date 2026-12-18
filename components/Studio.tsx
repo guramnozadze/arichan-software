@@ -1,4 +1,4 @@
-import { CAPABILITIES, MAILTO, SECTORS, SITE } from "@/content/site";
+import { CAPABILITIES, MAILTO, SITE } from "@/content/site";
 import CopyEmail from "./CopyEmail";
 
 const quietLink =
@@ -19,10 +19,9 @@ export default function Studio() {
               <span className="serif-accent text-mute">is the person who builds it.</span>
             </p>
 
-            <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 lg:mt-14 lg:grid-cols-3 lg:gap-x-12">
+            <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-x-12">
               <List title="Capabilities" items={CAPABILITIES} />
-              <List title="Also built for" items={SECTORS} />
-              <div className="col-span-2 lg:col-span-1">
+              <div>
                 <h3 className="text-sm text-mute">Contact</h3>
                 <ul className="mt-4 space-y-2 text-[0.9375rem]">
                   <li>
